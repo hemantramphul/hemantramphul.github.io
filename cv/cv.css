@@ -204,12 +204,6 @@ h2::after {
   border-top: 1px solid var(--rule);
 }
 
-h2 .note {
-  font-size: 8.2pt;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
 .skills {
   display: grid;
   grid-template-columns: 35mm 1fr;
