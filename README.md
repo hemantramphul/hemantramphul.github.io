@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  14+ years of experience, honed through impactful projects in
+  15+ years of experience, honed through impactful projects in
   Mauritius <img src="img/mauritius.png" alt="Mauritius" height="14" />
   and France <img src="img/france.png" alt="France" height="14" />.
 </p>
@@ -119,7 +119,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/hemantramphul/"><img alt="Hemant's Top Languages" src="https://denvercoder1-github-readme-stats.vercel.app/api/top-langs/?username=hemantramphul&langs_count=8&layout=compact&theme=react&hide_border=true&bg_color=1F222E&title_color=F85D7F&icon_color=F8D866&hide=Jupyter%20Notebook,Roff" height="192px"/></a>
+<a href="https://github.com/hemantramphul/"><img alt="Hemant's Top Languages" src="https://github-stats-extended.vercel.app/api/top-langs?username=hemantramphul&langs_count=8&layout=compact&theme=react&hide_border=true&bg_color=1F222E&title_color=F85D7F&icon_color=F8D866&hide=Jupyter%20Notebook,Roff" height="192px"/></a>
 </p>
 <p align="center">
   <b>Note:</b> Top languages is only a metric of the languages my public code consists of and doesn't reflect experience or skill level.
