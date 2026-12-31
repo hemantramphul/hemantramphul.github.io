@@ -1,0 +1,289 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { SITE, UI, CONTENT, type Lang } from "../data/content";
+
+const projectImages = import.meta.glob<{ default: ImageMetadata }>("../assets/projects/*.{png,jpg,jpeg,webp}", { eager: true });
+const imageFor = (file?: string) => (file ? projectImages[`../assets/projects/${file}`]?.default : undefined);
+const pad = (n: number) => String(n).padStart(2, "0");
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const c = CONTENT[lang];
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+const sections = ["about", "vision", "experience", "projects", "skills", "publications", "education", "contact"] as const;
+const year = new Date().getFullYear();
+const total = c.projects.length;
+---
+
+<a class="skip" href="#about">{lang === "fr" ? "Aller au contenu" : "Skip to content"}</a>
+<div class="shell">
+  <aside class="station" aria-label={SITE.name}>
+    <p class="eyebrow">UAV · UGV · Edge AI</p>
+    <h1 class="name">Hemant <b>Ramphul</b></h1>
+    <p class="role">{t.role}</p>
+
+    <figure class="scan">
+      <div class="scan-head">
+        <span>{t.scanTitle}</span>
+        <span class="live">{t.live}</span>
+      </div>
+      <canvas id="lidar" role="img" aria-label={lang === "fr" ? "Nuage de points LiDAR animé de l’intérieur d’une conduite, avec une anomalie détectée sur la paroi" : "Animated LiDAR point cloud of a pipe interior, with a detected wall anomaly"}></canvas>
+      <div class="readouts">
+        <div class="readout"><span>{t.rPts}</span><strong id="pts">0</strong></div>
+        <div class="readout"><span>{t.rPos}</span><strong>{SITE.position}</strong></div>
+        <div class="readout"><span>{t.rExp}</span><strong>{t.rExpV}</strong></div>
+      </div>
+    </figure>
+
+    <nav class="nav" aria-label={lang === "fr" ? "Sections" : "Sections"}>
+      <ol>
+        {sections.map((id, i) => <li><a href={`#${id}`} class={i === 0 ? "active" : undefined}>{t.nav[id]}</a></li>)}
+      </ol>
+    </nav>
+
+    <div class="controls">
+      <div class="seg" role="group" aria-label={t.langLabel}>
+        <a href="/" hreflang="en" lang="en" data-lang="en" aria-current={lang === "en" ? "true" : undefined}>EN</a>
+        <a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" aria-current={lang === "fr" ? "true" : undefined}>FR</a>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label={t.themeLabel} title={t.themeLabel}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"></path></svg>
+      </button>
+      <a class="btn" href={SITE.cv[lang]} {...ext}>{t.cv}</a>
+      <a class="btn ghost" href="#contact">{t.contactBtn}</a>
+    </div>
+
+    <ul class="socials">
+      {SITE.socials.map((s) => <li><a href={s.url} {...ext}>{s.label}</a></li>)}
+    </ul>
+  </aside>
+
+  <main class="log">
+    <section id="about">
+      <div class="sec-head"><h2>{t.sec.about}</h2></div>
+      <p class="lede">{c.about}</p>
+      <dl class="facts">
+        {c.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </section>
+
+    <section id="vision">
+      <div class="sec-head"><h2>{t.sec.vision}</h2></div>
+      <p class="vision-lead">{t.visionLead}</p>
+      <div class="demo">
+        <figure class="stage" id="stage">
+          <canvas id="det-canvas" width="400" height="300" role="img" aria-label={lang === "fr" ? "Image avec les objets détectés" : "Image with detected objects"}></canvas>
+          <video id="det-video" playsinline muted aria-hidden="true"></video>
+          <figcaption id="det-caption">{t.client.sampleCaption}</figcaption>
+        </figure>
+        <div class="demo-side">
+          <div class="demo-actions">
+            <button type="button" class="btn" id="run-sample">{t.runSample}</button>
+            <input class="file-input" type="file" id="det-file" accept="image/*" />
+            <label class="btn ghost" for="det-file">{t.upload}</label>
+            <button type="button" class="btn ghost" id="cam-toggle">{t.camStart}</button>
+          </div>
+          <p class="hint">{t.dropHint}</p>
+          <div class="metrics">
+            <div><span>{t.mModel}</span><strong>COCO-SSD</strong></div>
+            <div><span>{t.mTime}</span><strong id="m-time">–</strong></div>
+            <div><span>{t.mObjects}</span><strong id="m-count">–</strong></div>
+          </div>
+          <ul class="dets" id="dets" aria-live="polite"></ul>
+          <p class="status" id="det-status" data-state="idle">{t.client.st.idle}</p>
+        </div>
+      </div>
+      <img id="sample-img" src="/img/profile.jpg" alt="" width="253" height="253" hidden />
+    </section>
+
+    <section id="experience">
+      <div class="sec-head"><h2>{t.sec.experience}</h2></div>
+      <ol class="timeline">
+        {
+          c.jobs.map((j) => (
+            <li class="job">
+              <div class="when">{j.when}</div>
+              <div>
+                <h3>{j.role}</h3>
+                <p class="org">
+                  <a href={j.url} {...ext}>{j.org}</a> · {j.place}
+                </p>
+                {j.points.length > 0 && <ul>{j.points.map((p) => <li>{p}</li>)}</ul>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head"><h2>{t.sec.projects}</h2></div>
+      <!-- Project viewer: one "feed" at a time with channel tabs. Without JavaScript every project is listed. -->
+      <div class="viewer" id="viewer">
+        {
+          c.projects.map((p, i) => {
+            const img = imageFor(p.image);
+            const frames = img
+              ? [{ src: img, alt: p.alt, fit: undefined as string | undefined }, ...(p.gallery ?? []).map((g) => ({ src: imageFor(g.image)!, alt: g.alt, fit: g.fit }))]
+              : [];
+            return (
+              <article class="slide" id={`pslide-${i}`} role="tabpanel" aria-labelledby={`ptab-${i}`} data-active={i === 0 ? "" : undefined}>
+                <div class="slide-media">
+                  {frames.length ? (
+                    frames.map((f, k) => (
+                      <Image
+                        class="frame"
+                        src={f.src}
+                        alt={f.alt}
+                        data-fit={f.fit}
+                        data-shown={k === 0 ? "" : undefined}
+                        widths={[480, 800, 1200]}
+                        sizes="(max-width: 960px) 92vw, 720px"
+                        loading={i === 0 && k === 0 ? "eager" : "lazy"}
+                      />
+                    ))
+                  ) : (
+                    <canvas class="crack-art" role="img" aria-label={p.alt} />
+                  )}
+                  {frames.length > 1 && (
+                    <div class="frame-thumbs">
+                      {frames.map((f, k) => (
+                        <button type="button" aria-pressed={k === 0 ? "true" : "false"} aria-label={t.imageOf.replace("{n}", String(k + 1)).replace("{total}", String(frames.length))}>
+                          <Image src={f.src} alt="" widths={[160]} sizes="64px" loading="lazy" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <span class="feed-label">{t.feed} {pad(i + 1)} / {pad(total)}</span>
+                  <div class="slide-arrows">
+                    <button type="button" class="arrow" data-step="-1" aria-label={t.prevProject}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+                    </button>
+                    <button type="button" class="arrow" data-step="1" aria-label={t.nextProject}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="slide-body">
+                  <h3>{p.name}</h3>
+                  <p>{p.desc}</p>
+                  <ul class="tags">{p.tags.map((tag) => <li>{tag}</li>)}</ul>
+                  <div class="proj-links">
+                    <a href={SITE.github + p.repo} {...ext}>{t.githubLink}</a>
+                    {p.live && <a href={p.live} {...ext}>{t.liveDemo}</a>}
+                    {p.article && <a href={p.article} {...ext}>{t.article}</a>}
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+        <div class="viewer-tabs" role="tablist" aria-label={t.viewerLabel}>
+          {
+            c.projects.map((p, i) => (
+              <button type="button" role="tab" id={`ptab-${i}`} aria-controls={`pslide-${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+                <span class="tab-num">{pad(i + 1)}</span>
+                <span class="tab-name">{p.short}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <script is:inline>document.getElementById("viewer").classList.add("is-enhanced");</script>
+      <a class="more" href={`${SITE.github}?tab=repositories`} {...ext}>{t.projAll}</a>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head"><h2>{t.sec.skills}</h2></div>
+      <div class="skill-tools" id="skill-tools" hidden>
+        <label class="skill-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <input type="search" id="skill-q" placeholder={t.skillSearch} aria-label={t.skillSearchLabel} aria-controls="skills-list" autocomplete="off" spellcheck="false" />
+          <span class="skill-count" id="skill-count" aria-live="polite"></span>
+        </label>
+        <div class="skill-try">
+          <span>{t.skillTry}</span>
+          {["ROS", "Docker", "YOLO", "C++", "TensorRT"].map((term) => <button type="button" data-term={term}>{term}</button>)}
+        </div>
+      </div>
+      <dl class="skills" id="skills-list">
+        {c.skills.map(([k, v]) => <div class="skill-row"><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      <p class="skill-empty" id="skill-empty" hidden></p>
+    </section>
+
+    <section id="publications">
+      <div class="sec-head"><h2>{t.sec.publications}</h2></div>
+      <div class="pubcert">
+        <div>
+          <h3>{t.pubsTitle}</h3>
+          <ul class="plain">
+            {c.pubs.map((x) => <li><a class="pub" href={x.url} {...ext}>{x.title}</a><small>{x.meta}</small></li>)}
+          </ul>
+        </div>
+        <div>
+          <h3>{t.certsTitle}</h3>
+          <ul class="plain certs">
+            {c.certs.map((x) => <li>{x.url ? <a href={x.url} {...ext}>{x.title}</a> : <span>{x.title}</span>}<small>{x.meta}</small></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="sec-head"><h2>{t.sec.education}</h2></div>
+      <ol class="edu">
+        {
+          c.edu.map((e) => (
+            <li>
+              <div class="when">{e.when}</div>
+              <div>
+                <h3>{e.title}</h3>
+                <p class="school">{e.school}</p>
+                {e.field && <p class="school">{e.field}</p>}
+                <p class="grade">{e.grade}</p>
+                <p class="detail"><b>{t.coursesLabel}</b>{e.courses}</p>
+                <p class="detail"><b>{t.achievementsLabel}</b>{e.achievements}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section id="contact">
+      <div class="sec-head"><h2>{t.sec.contact}</h2></div>
+      <p class="lede">{t.contactLead}</p>
+      <dl class="contact">
+        <div class="contact-row">
+          <dt>{t.email}</dt>
+          <dd><a class="value" id="email-text" href={`mailto:${SITE.email}`}>{SITE.email}</a><button type="button" class="copy" data-copy="email-text">{t.copy}</button></dd>
+        </div>
+        <div class="contact-row">
+          <dt>{t.phone}</dt>
+          <dd><a class="value" id="phone-text" href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a><button type="button" class="copy" data-copy="phone-text">{t.copy}</button></dd>
+        </div>
+        <div class="contact-row">
+          <dt>{t.base}</dt>
+          <dd>{t.baseValue} · {t.licence}</dd>
+        </div>
+      </dl>
+      <p class="foot">© {year} {SITE.name}</p>
+    </section>
+  </main>
+</div>
+
+<script is:inline type="application/json" id="client-strings" set:html={JSON.stringify(t.client)}></script>
+
+<script>
+  import "../scripts/ui";
+  import "../scripts/lidar";
+  import "../scripts/vision";
+  import "../scripts/projects";
+  import "../scripts/skills";
+</script>

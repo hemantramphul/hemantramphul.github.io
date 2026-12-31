@@ -1,0 +1,85 @@
+---
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import { SITE, UI, type Lang } from "../data/content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const site = Astro.site ?? new URL(SITE.url);
+const urls = { en: new URL("/", site).href, fr: new URL("/fr/", site).href };
+const canonical = urls[lang];
+const ogImage = new URL("/img/og.png", site).href;
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  url: SITE.url,
+  image: new URL("/img/profile.jpg", site).href,
+  jobTitle: t.role,
+  email: `mailto:${SITE.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Le Barp", postalCode: "33114", addressCountry: "FR" },
+  sameAs: SITE.socials.map((s) => s.url),
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="author" content={SITE.name} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={urls.en} />
+    <link rel="alternate" hreflang="fr" href={urls.fr} />
+    <link rel="alternate" hreflang="x-default" href={urls.en} />
+    <link rel="icon" type="image/png" href="/img/profile_icon.png" />
+    <meta name="theme-color" content="#0b6b78" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === "fr" ? "fr_FR" : "en_US"} />
+    <meta property="og:locale:alternate" content={lang === "fr" ? "en_US" : "fr_FR"} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Apply the saved theme before first paint so the page never flashes the wrong one. -->
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem("gs-theme");
+          if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+    <!-- First visit from a French-language browser: open the French page. -->
+    {
+      lang === "en" && (
+        <script is:inline>
+          (function () {
+            try {
+              if (localStorage.getItem("gs-lang")) return;
+            } catch (e) {}
+            if ((navigator.language || "").toLowerCase().indexOf("fr") === 0) location.replace("/fr/" + location.hash);
+          })();
+        </script>
+      )
+    }
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

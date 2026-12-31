@@ -1,4 +1,5 @@
 # Regenerates the PDF résumés from cv/fr.html and cv/en.html with headless Microsoft Edge.
+# The PDFs land in public/resources so the website serves them at /resources/<lang>/.
 # Usage (from the repo root):  powershell -ExecutionPolicy Bypass -File cv\build.ps1
 
 $edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
@@ -8,7 +9,7 @@ $root = Split-Path -Parent $PSScriptRoot
 
 foreach ($lang in "fr", "en") {
   $src = "file:///" + ((Join-Path $PSScriptRoot "$lang.html") -replace "\\", "/")
-  $out = Join-Path $root "resources\$lang\${lang}_CV-Hemant Ramphul.pdf"
+  $out = Join-Path $root "public\resources\$lang\${lang}_CV-Hemant Ramphul.pdf"
   # One profile per language: reusing a profile lets a second launch hand off to a
   # still-exiting browser and silently skip the print.
   $profileDir = Join-Path $env:TEMP "cv-pdf-browser-profile-$lang"
