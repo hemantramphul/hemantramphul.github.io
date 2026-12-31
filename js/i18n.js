@@ -12,6 +12,7 @@
     /* ---- Navigation ---- */
     nav_about: { en: "About", fr: "À propos" },
     nav_experience: { en: "Experience", fr: "Expérience" },
+    nav_projects: { en: "Projects", fr: "Projets" },
     nav_education: { en: "Education", fr: "Formation" },
     nav_skills: { en: "Skills", fr: "Compétences" },
     nav_awards: { en: "Awards", fr: "Distinctions" },
@@ -23,8 +24,8 @@
       fr: "Bonjour ! Fort de plus de 15 ans d’expérience professionnelle, je suis ingénieur logiciel avec une solide expertise en .NET et en développement full-stack, aujourd’hui orienté vers les systèmes embarqués, l’IA &amp; la robotique. Je conçois et développe des logiciels pour robots et drones — de la connectivité en temps réel au streaming vidéo, à la télémétrie et à la visualisation 3D — et je crée des solutions d’IA pour l’inspection industrielle, de l’analyse d’images à la détection automatisée d’anomalies et de pathologies structurelles.",
     },
     about_p2: {
-      en: "My expertise spans a wide range of programming languages, including Python, C#, JavaScript, and TypeScript, as well as frameworks such as React, Node.js, and Flutter. Passionate about innovation, I focus on building scalable, efficient systems, optimizing performance, and crafting intelligent solutions that deliver impactful results across AI and robotics applications.",
-      fr: "Mon expertise couvre un large éventail de langages de programmation, dont Python, C#, JavaScript et TypeScript, ainsi que des frameworks tels que React, Node.js et Flutter. Passionné par l’innovation, je me concentre sur la conception de systèmes évolutifs et performants, l’optimisation des performances et la création de solutions intelligentes qui produisent des résultats concrets dans les applications d’IA et de robotique.",
+      en: "My expertise spans a wide range of programming languages, including Python, C/C++, C#, JavaScript, and TypeScript, as well as frameworks and tools such as PyTorch, OpenCV, ROS, React, Node.js, and Flutter. Passionate about innovation, I focus on building scalable, efficient systems, optimizing performance, and crafting intelligent solutions that deliver impactful results across AI and robotics applications.",
+      fr: "Mon expertise couvre un large éventail de langages de programmation, dont Python, C/C++, C#, JavaScript et TypeScript, ainsi que des frameworks et outils tels que PyTorch, OpenCV, ROS, React, Node.js et Flutter. Passionné par l’innovation, je me concentre sur la conception de systèmes évolutifs et performants, l’optimisation des performances et la création de solutions intelligentes qui produisent des résultats concrets dans les applications d’IA et de robotique.",
     },
     avail_open: { en: "Open to work", fr: "Ouvert aux opportunités" },
     avail_discuss: {
@@ -47,6 +48,48 @@
     sec_awards: {
       en: "Awards &amp; Certifications",
       fr: "Distinctions &amp; Certifications",
+    },
+    sec_publications: { en: "Publications", fr: "Publications" },
+    sec_projects: { en: "Projects", fr: "Projets" },
+
+    /* ---- Projects ---- */
+    proj_live: { en: "Live demo", fr: "Démo en ligne" },
+    proj_article: { en: "Article", fr: "Article" },
+    proj_jetson: {
+      en: "Real-time Ultralytics YOLOv12 detection on a Jetson Orin Nano with a MIPI CSI camera (IMX477), using a pure GStreamer pipeline.",
+      fr: "Détection Ultralytics YOLOv12 en temps réel sur Jetson Orin Nano avec une caméra MIPI CSI (IMX477), via un pipeline GStreamer pur.",
+    },
+    proj_crack: {
+      en: "Trains a YOLOv11 instance-segmentation model on a custom dataset to detect and localize cracks.",
+      fr: "Entraînement d’un modèle de segmentation d’instances YOLOv11 sur un jeu de données personnalisé pour détecter et localiser des fissures.",
+    },
+    proj_detector: {
+      en: "Object detection on photos or a live webcam with Ultralytics YOLO26, shipped as a ready-to-run Docker image — no Python setup or GPU needed.",
+      fr: "Détection d’objets sur photo ou webcam avec Ultralytics YOLO26, livrée en image Docker prête à l’emploi, sans installation Python ni GPU.",
+    },
+    proj_ocr: {
+      en: "Combines YOLO11 object detection with Tesseract OCR to locate text regions in images and read them.",
+      fr: "Combine la détection d’objets YOLO11 et l’OCR Tesseract pour localiser puis lire les zones de texte dans les images.",
+    },
+    proj_pdf: {
+      en: "Privacy-first PDF toolkit that runs entirely in the browser: annotate, sign, fill forms, merge, split, and summarize PDFs with an LLM (Hugging Face).",
+      fr: "Boîte à outils PDF respectueuse de la vie privée, 100 % dans le navigateur : annoter, signer, remplir, fusionner, découper et résumer des PDF par LLM (Hugging Face).",
+    },
+    proj_ai: {
+      en: "Single-file chat UI for a DeepSeek-R1 model running locally through Ollama — conversations never leave your machine.",
+      fr: "Interface de chat en un seul fichier pour un modèle DeepSeek-R1 exécuté en local via Ollama : les échanges ne quittent jamais votre machine.",
+    },
+    proj_tdoa: {
+      en: "Sound source localization and tracking with a microphone array on Arduino using Time Difference of Arrival, with 2- and 4-mic setups and LED/buzzer feedback.",
+      fr: "Localisation et suivi de sources sonores avec un réseau de microphones sur Arduino par différence de temps d’arrivée (TDOA), en configurations 2 et 4 micros avec retour LED/buzzer.",
+    },
+    proj_csv: {
+      en: "Fast, private in-browser CSV/TSV viewer: sort, search, filter, hide columns, and export — with zero uploads.",
+      fr: "Visionneuse CSV/TSV rapide et privée dans le navigateur : tri, recherche, filtres, colonnes masquables et export, sans aucun envoi de données.",
+    },
+    proj_flutter: {
+      en: "Flutter tutorial app showing local SQLite storage with full CRUD operations through the sqflite package.",
+      fr: "Application tutoriel Flutter illustrant le stockage local SQLite et les opérations CRUD complètes avec le package sqflite.",
     },
 
     /* ---- Job titles ---- */
@@ -247,8 +290,26 @@
       fr: "IA, Robotique & Vision par ordinateur",
     },
     skill_ai_list: {
-      en: "TensorFlow, PyTorch, Keras, OpenCV, YOLO, U-Net, image processing, object detection, ROS, Foxglove, Three.js, 3D visualization &amp; point clouds, real-time video (WebRTC, RTSP, GStreamer, FFmpeg), telemetry (MQTT, WebSocket), NLP (sentiment analysis, NER, text classification), embedded systems &amp; IoT",
-      fr: "TensorFlow, PyTorch, Keras, OpenCV, YOLO, U-Net, traitement d’images, détection d’objets, ROS, Foxglove, Three.js, visualisation 3D &amp; nuages de points, vidéo en temps réel (WebRTC, RTSP, GStreamer, FFmpeg), télémétrie (MQTT, WebSocket), NLP (analyse de sentiments, NER, classification de texte), systèmes embarqués &amp; IoT",
+      en: "PyTorch, TensorFlow, Keras, OpenCV, Ultralytics YOLO (v8, v11, v12, YOLO26), U-Net, image processing, object detection &amp; segmentation, OCR (Tesseract), ROS, Foxglove (custom extensions), Three.js, 3D visualization &amp; LiDAR point clouds (Open3D, PCL), real-time video (WebRTC, RTSP, GStreamer, FFmpeg), telemetry (MQTT, WebSocket)",
+      fr: "PyTorch, TensorFlow, Keras, OpenCV, Ultralytics YOLO (v8, v11, v12, YOLO26), U-Net, traitement d’images, détection &amp; segmentation d’objets, OCR (Tesseract), ROS, Foxglove (extensions sur mesure), Three.js, visualisation 3D &amp; nuages de points LiDAR (Open3D, PCL), vidéo en temps réel (WebRTC, RTSP, GStreamer, FFmpeg), télémétrie (MQTT, WebSocket)",
+    },
+    skill_lang: { en: "Programming Languages", fr: "Langages de programmation" },
+    skill_lang_list: {
+      en: "Python, C/C++, C#, TypeScript, JavaScript, SQL, Dart, Java, PHP",
+      fr: "Python, C/C++, C#, TypeScript, JavaScript, SQL, Dart, Java, PHP",
+    },
+    skill_edge: {
+      en: "Embedded Systems & Edge AI",
+      fr: "Systèmes embarqués & IA embarquée",
+    },
+    skill_edge_list: {
+      en: "NVIDIA Jetson, TensorRT, ONNX, Docker, Linux, C/C++, Arduino, Raspberry Pi, IoT",
+      fr: "NVIDIA Jetson, TensorRT, ONNX, Docker, Linux, C/C++, Arduino, Raspberry Pi, IoT",
+    },
+    skill_llm: { en: "NLP & LLMs", fr: "NLP & LLM" },
+    skill_llm_list: {
+      en: "Hugging Face Transformers (BERT fine-tuning), local LLMs (Ollama, DeepSeek-R1), LLM-based document summarization &amp; Q&amp;A, sentiment analysis, NER, text classification",
+      fr: "Hugging Face Transformers (fine-tuning BERT), LLM locaux (Ollama, DeepSeek-R1), résumé et Q&amp;A de documents par LLM, analyse de sentiments, NER, classification de texte",
     },
     skill_web: {
       en: "Web & Mobile Development",
@@ -275,8 +336,8 @@
     },
     skill_tools: { en: "Tools & Methodologies", fr: "Outils & Méthodologies" },
     skill_tools_list: {
-      en: "Git, Azure DevOps Server, Scrum, Agile methodologies, Continuous Integration and Deployment, Shell Scripting, Version Control",
-      fr: "Git, Azure DevOps Server, Scrum, méthodologies Agile, intégration et déploiement continus, scripting shell, gestion de versions",
+      en: "Git, Docker, Linux, Azure DevOps Server, Scrum, Agile methodologies, Continuous Integration and Deployment, Shell Scripting, Version Control",
+      fr: "Git, Docker, Linux, Azure DevOps Server, Scrum, méthodologies Agile, intégration et déploiement continus, scripting shell, gestion de versions",
     },
 
     /* ---- Awards (dates & credentials) ---- */

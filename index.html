@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="keywords"
-      content="Hemant Ramphul, AI engineer, robotics specialist, software engineer, Mauritius, France, Bordeaux, autonomous drones, Python developer, TensorFlow expert, software development, backend engineer, industrial inspections, predictive maintenance, scalable systems, web development, React, Flask, TensorFlow, C#, JavaScript, embedded systems, AI solutions"
+      content="Hemant Ramphul, AI engineer, robotics specialist, software engineer, Mauritius, France, Bordeaux, autonomous drones, Python developer, TensorFlow expert, software development, backend engineer, industrial inspections, predictive maintenance, scalable systems, web development, React, Flask, TensorFlow, C#, JavaScript, embedded systems, AI solutions, computer vision, edge AI, YOLO, NVIDIA Jetson, TensorRT, ONNX, ROS, LiDAR, C++, Docker, LLM"
     />
     <meta name="author" content="Hemant Ramphul" />
     <meta name="robots" content="index, follow" />
@@ -132,6 +132,50 @@
       .lang-switch .lang-option.active:hover {
         color: var(--background-color);
       }
+      /* Project cards: theme-aware via the same CSS variables as the rest of the page. */
+      .project-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 1.25rem;
+        border: 1px solid var(--secondary-color);
+        border-radius: 12px;
+        transition:
+          border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+      .project-card:hover {
+        border-color: var(--primary-color);
+        transform: translateY(-2px);
+      }
+      .project-card .project-title {
+        font-size: 1.35rem;
+        margin-bottom: 0.5rem;
+      }
+      .project-card p {
+        flex: 1;
+        margin-bottom: 0.9rem;
+      }
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin-bottom: 0.9rem;
+      }
+      .project-tags span {
+        font-size: 0.75rem;
+        line-height: 1.4;
+        padding: 0.15rem 0.6rem;
+        border: 1px solid var(--secondary-color);
+        border-radius: 999px;
+        color: var(--text-color);
+      }
+      .project-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        font-weight: 600;
+      }
       /* Desktop: horizontal pill in the top-right corner. */
       @media (min-width: 992px) {
         .top-controls {
@@ -229,6 +273,14 @@
           <li class="nav-item">
             <a
               class="nav-link js-scroll-trigger"
+              href="#projects"
+              data-i18n="nav_projects"
+              >Projects</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link js-scroll-trigger"
               href="#education"
               data-i18n="nav_education"
               >Education</a
@@ -270,7 +322,7 @@
           <div class="row">
             <div class="col-12">
               <a
-                href="https://www.google.com/maps/search/7,+Avenue+du+M%C3%A9doc,+33114+Le+Barp,+Nouvelle-Aquitaine,+France"
+                href="https://www.google.com/maps/search/33114+Le+Barp,+France"
                 target="_blank"
                 class="subheading"
               >
@@ -281,14 +333,14 @@
           </div>
           <div class="row mb-4">
             <div class="col-lg-2">
-              <a href="tel:(+230) 5918 4451" class="subheading"
+              <a href="tel:+23059184451" class="subheading"
                 ><i class="fa fa-whatsapp mr-1" aria-hidden="true"></i> (+230)
                 5918 4451</a
               >
             </div>
             <div class="col-lg-2">
               <a href="tel:+33749922240" class="subheading"
-                ><i class="fa fa-phone mr-1"></i> (+33) 07 49 92 22 40</a
+                ><i class="fa fa-phone mr-1"></i> +33 7 49 92 22 40</a
               >
             </div>
             <div class="col-lg-3">
@@ -312,8 +364,9 @@
           </p>
           <p class="mb-4" data-i18n="about_p2">
             My expertise spans a wide range of programming languages, including
-            Python, C#, JavaScript, and TypeScript, as well as frameworks such
-            as React, Node.js, and Flutter. Passionate about innovation, I focus
+            Python, C/C++, C#, JavaScript, and TypeScript, as well as frameworks
+            and tools such as PyTorch, OpenCV, ROS, React, Node.js, and Flutter.
+            Passionate about innovation, I focus
             on building scalable, efficient systems, optimizing performance, and
             crafting intelligent solutions that deliver impactful results across
             AI and robotics applications.
@@ -830,6 +883,240 @@
         </div>
       </section>
 
+      <!-- Projects -->
+      <section
+        class="resume-section p-3 p-lg-5 d-flex flex-column"
+        id="projects"
+      >
+        <div class="my-auto">
+          <h2 class="mb-5" data-i18n="sec_projects">Projects</h2>
+          <div class="row">
+            <div class="col-md-6 col-xl-4 mb-4">
+              <div class="project-card">
+                <h3 class="project-title">YOLOv12 on Jetson Orin Nano</h3>
+                <p data-i18n="proj_jetson">
+                  Real-time Ultralytics YOLOv12 detection on a Jetson Orin Nano
+                  with a MIPI CSI camera (IMX477), using a pure GStreamer
+                  pipeline.
+                </p>
+                <div class="project-tags">
+                  <span>Python</span><span>YOLOv12</span><span>Jetson</span
+                  ><span>GStreamer</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/hemantramphul/YOLOv12-Detection-on-Jetson-Orin-Nano"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa fa-github"></i> GitHub</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4 mb-4">
+              <div class="project-card">
+                <h3 class="project-title">Crack Segmentation (YOLOv11)</h3>
+                <p data-i18n="proj_crack">
+                  Trains a YOLOv11 instance-segmentation model on a custom
+                  dataset to detect and localize cracks.
+                </p>
+                <div class="project-tags">
+                  <span>Python</span><span>YOLOv11-seg</span
+                  ><span>Computer Vision</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/hemantramphul/yolov11_instance_segmentation"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa fa-github"></i> GitHub</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4 mb-4">
+              <div class="project-card">
+                <h3 class="project-title">Ramz Detector</h3>
+                <p data-i18n="proj_detector">
+                  Object detection on photos or a live webcam with Ultralytics
+                  YOLO26, shipped as a ready-to-run Docker image — no Python
+                  setup or GPU needed.
+                </p>
+                <div class="project-tags">
+                  <span>YOLO26</span><span>PyTorch</span><span>Docker</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/hemantramphul/ramz-detector"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa fa-github"></i> GitHub</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4 mb-4">
+              <div class="project-card">
+                <h3 class="project-title">Text Extraction with YOLO11 &amp; OCR</h3>
+                <p data-i18n="proj_ocr">
+                  Combines YOLO11 object detection with Tesseract OCR to locate
+                  text regions in images and read them.
+                </p>
+                <div class="project-tags">
+                  <span>YOLO11</span><span>Tesseract</span><span>OCR</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/hemantramphul/Text-Extraction-with-YOLOv11-and-OCR"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa fa-github"></i> GitHub</a
+                  >
+                  <a
+                    href="https://medium.com/@hemant.ramphul/integrating-yolo11-and-tesseract-ocr-for-object-detection-and-text-recognition-eaee68c2dcc9"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa fa-medium"></i>
+                    <span data-i18n="proj_article">Article</span></a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4 mb-4">
+              <div class="project-card">
+                <h3 class="project-title">Ramz PDF Studio</h3>
+                <p data-i18n="proj_pdf">
+                  Privacy-first PDF toolkit that runs entirely in the browser:
+                  annotate, sign, fill forms, merge, split, and summarize PDFs
+                  with an LLM (Hugging Face).
+                </p>
+                <div class="project-tags">
+                  <span>JavaScript</span><span>Hugging Face</span
+                  ><span>LLM</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/hemantramphul/ramzstudio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa fa-github"></i> GitHub</a
+                  >
+                  <a
+                    href="https://hemantramphul.github.io/ramzstudio/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa fa-external-link"></i>
+                    <span data-i18n="proj_live">Live demo</span></a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4 mb-4">
+              <div class="project-card">
+                <h3 class="project-title">Ramz AI — DeepSeek Local Chat</h3>
+                <p data-i18n="proj_ai">
+                  Single-file chat UI for a DeepSeek-R1 model running locally
+                  through Ollama — conversations never leave your machine.
+                </p>
+                <div class="project-tags">
+                  <span>Ollama</span><span>DeepSeek-R1</span><span>LLM</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/hemantramphul/ramz-ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa fa-github"></i> GitHub</a
+                  >
+                  <a
+                    href="https://hemantramphul.github.io/ramz-ai/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa fa-external-link"></i>
+                    <span data-i18n="proj_live">Live demo</span></a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4 mb-4">
+              <div class="project-card">
+                <h3 class="project-title">Sound Source Localization (TDOA)</h3>
+                <p data-i18n="proj_tdoa">
+                  Sound source localization and tracking with a microphone array
+                  on Arduino using Time Difference of Arrival, with 2- and 4-mic
+                  setups and LED/buzzer feedback.
+                </p>
+                <div class="project-tags">
+                  <span>C++</span><span>Arduino</span><span>TDOA</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/hemantramphul/Localization-and-tracking-of-moving-targets-by-microphones"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa fa-github"></i> GitHub</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4 mb-4">
+              <div class="project-card">
+                <h3 class="project-title">Ramz CSV Viewer</h3>
+                <p data-i18n="proj_csv">
+                  Fast, private in-browser CSV/TSV viewer: sort, search, filter,
+                  hide columns, and export — with zero uploads.
+                </p>
+                <div class="project-tags">
+                  <span>JavaScript</span><span>CSV / TSV</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/hemantramphul/ramz-csv-viewer"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa fa-github"></i> GitHub</a
+                  >
+                  <a
+                    href="https://hemantramphul.github.io/ramz-csv-viewer/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa fa-external-link"></i>
+                    <span data-i18n="proj_live">Live demo</span></a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4 mb-4">
+              <div class="project-card">
+                <h3 class="project-title">Flutter SQLite CRUD</h3>
+                <p data-i18n="proj_flutter">
+                  Flutter tutorial app showing local SQLite storage with full
+                  CRUD operations through the sqflite package.
+                </p>
+                <div class="project-tags">
+                  <span>Flutter</span><span>Dart</span><span>SQLite</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/hemantramphul/flutter_sqflite"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa fa-github"></i> GitHub</a
+                  >
+                  <a
+                    href="https://medium.com/@hemant.ramphul/complete-sqlite-crud-operations-in-flutter-6cbba8582c45"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa fa-medium"></i>
+                    <span data-i18n="proj_article">Article</span></a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Education -->
       <section
         class="resume-section p-3 p-lg-5 d-flex flex-column"
@@ -1063,7 +1350,7 @@
               <div class="col-4 col-md-2">
                 <div class="company-card">
                   <div class="skill-icon one">
-                    <i class="devicon-dot-net-plain-wordmark"></i>
+                    <i class="devicon-cplusplus-plain"></i>
                   </div>
                 </div>
               </div>
@@ -1086,7 +1373,7 @@
               <div class="col-4 col-md-2">
                 <div class="company-card">
                   <div class="skill-icon">
-                    <i class="devicon-wordpress-plain"></i>
+                    <i class="devicon-docker-plain"></i>
                   </div>
                 </div>
               </div>
@@ -1165,6 +1452,19 @@
               </div>
             </div>
           </div>
+          <div class="subheading mb-2" data-i18n="skill_lang">
+            Programming Languages
+          </div>
+          <ul class="fa-ul mb-3">
+            <li>
+              <i class="fa-li fa fa-check"></i>
+              <span data-i18n="skill_lang_list"
+                >Python, C/C++, C#, TypeScript, JavaScript, SQL, Dart, Java,
+                PHP</span
+              >
+            </li>
+          </ul>
+
           <div class="subheading mb-2" data-i18n="skill_ai">
             AI, Robotics & Computer Vision
           </div>
@@ -1172,12 +1472,38 @@
             <li>
               <i class="fa-li fa fa-check"></i>
               <span data-i18n="skill_ai_list"
-                >TensorFlow, PyTorch, Keras, OpenCV, YOLO, U-Net, image
-                processing, object detection, ROS, Foxglove, Three.js, 3D
-                visualization &amp; point clouds, real-time video (WebRTC, RTSP,
-                GStreamer, FFmpeg), telemetry (MQTT, WebSocket), NLP (sentiment
-                analysis, NER, text classification), embedded systems &amp;
-                IoT</span
+                >PyTorch, TensorFlow, Keras, OpenCV, Ultralytics YOLO (v8, v11,
+                v12, YOLO26), U-Net, image processing, object detection &amp;
+                segmentation, OCR (Tesseract), ROS, Foxglove (custom
+                extensions), Three.js, 3D
+                visualization &amp; LiDAR point clouds (Open3D, PCL), real-time
+                video (WebRTC, RTSP, GStreamer, FFmpeg), telemetry (MQTT,
+                WebSocket)</span
+              >
+            </li>
+          </ul>
+
+          <div class="subheading mb-2" data-i18n="skill_edge">
+            Embedded Systems & Edge AI
+          </div>
+          <ul class="fa-ul mb-3">
+            <li>
+              <i class="fa-li fa fa-check"></i>
+              <span data-i18n="skill_edge_list"
+                >NVIDIA Jetson, TensorRT, ONNX, Docker, Linux, C/C++, Arduino,
+                Raspberry Pi, IoT</span
+              >
+            </li>
+          </ul>
+
+          <div class="subheading mb-2" data-i18n="skill_llm">NLP & LLMs</div>
+          <ul class="fa-ul mb-3">
+            <li>
+              <i class="fa-li fa fa-check"></i>
+              <span data-i18n="skill_llm_list"
+                >Hugging Face Transformers (BERT fine-tuning), local LLMs
+                (Ollama, DeepSeek-R1), LLM-based document summarization &amp;
+                Q&amp;A, sentiment analysis, NER, text classification</span
               >
             </li>
           </ul>
@@ -1239,9 +1565,9 @@
             <li>
               <i class="fa-li fa fa-check"></i>
               <span data-i18n="skill_tools_list"
-                >Git, Azure DevOps Server, Scrum, Agile methodologies,
-                Continuous Integration and Deployment, Shell Scripting, Version
-                Control</span
+                >Git, Docker, Linux, Azure DevOps Server, Scrum, Agile
+                methodologies, Continuous Integration and Deployment, Shell
+                Scripting, Version Control</span
               >
             </li>
           </ul>
@@ -1333,6 +1659,35 @@
               <i class="fa-li fa fa-certificate text-warning"></i>
               <strong> Machine Learning with Python: Foundations</strong>
               <i data-i18n="aw_ml_date">, January 2024 </i>
+            </li>
+          </ul>
+          <div class="subheading mb-2" data-i18n="sec_publications">
+            Publications
+          </div>
+          <ul class="fa-ul mb-0">
+            <li class="mb-1">
+              <i class="fa-li fa fa-file-text-o text-warning"></i>
+              <a
+                href="https://www.researchgate.net/publication/381107633_Fine-Tuning_Hugging_Face_Pre-Trained_BERT_Model_with_Custom_Dataset_for_Toxic_Comment_Classification"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><em
+                  >Fine-Tuning Hugging Face Pre-Trained BERT Model with Custom
+                  Dataset for Toxic Comment Classification</em
+                ></a
+              >, 2024
+            </li>
+            <li class="mb-1">
+              <i class="fa-li fa fa-file-text-o text-warning"></i>
+              <a
+                href="https://www.researchgate.net/publication/381107452_Multi-label_classification_model_using_an_Artificial_Neural_Network_on_the_CSE-CIC-IDS2018_Dataset"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><em
+                  >Multi-label Classification Model Using an Artificial Neural
+                  Network on the CSE-CIC-IDS2018 Dataset</em
+                ></a
+              >, 2024
             </li>
           </ul>
         </div>
